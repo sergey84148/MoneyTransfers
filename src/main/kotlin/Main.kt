@@ -1,8 +1,14 @@
 package ru.netology
+import java.util.Scanner
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    val name = "Kotlin"
+    print("Введите сумму перевода: ")
+    val scanner = Scanner(System.`in`)
+    val amount = scanner.nextDouble()
+    val commission = calculateCommission(amount)
+    println("Размер комиссии: ${String.format("%.2f", commission)} руб.")
+}
 
+private fun calculateCommission(amount: Double): Double {
+    return maxOf(amount * 0.0075, 35.0)
 }
